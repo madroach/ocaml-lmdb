@@ -740,7 +740,7 @@ module Map = struct
     in
     let dbi, flags =
       Txn.trivial perm ?txn env @@ fun txn ->
-      prerr_endline ("\nopening dbi " ^ match name with None -> "unnamed" | Some name -> name);
+      prerr_endline ("\nopening dbi " ^ match name with None -> "<unnamed>" | Some name -> name);
       let dbi = Mdb.dbi_open txn name flags in
       prerr_endline "dbi opened";
       let flags' = Mdb.dbi_flags txn dbi in
@@ -753,7 +753,9 @@ module Map = struct
           (Conv.Flags.to_int flags)
         |> invalid_arg
       end;
-      prerr_endline "flags checked";
+      prerr_endline "flags checked, compacting";
+      Gc.compact ();
+      prerr_endline "compacted";
       dbi, flags'
     in
     prerr_endline "returning map record";
