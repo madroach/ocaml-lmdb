@@ -529,9 +529,12 @@ let test_cursor =
                ~value:Conv.int32_be_as_int
                ~name:"wrongmap") env
       in
+      prerr_endline "created wrongmap";
       check_raises "wrong cursor" (Invalid_argument "Lmdb.Cursor.fold: Got cursor for wrong map") begin fun () ->
         Cursor.go Ro unimap_filled @@ fun cursor ->
+        prerr_endline "cursor created";
         Cursor.fold_left ~cursor () unimap ~f:(fun _ _ _ -> ());
+        prerr_endline "fold finished";
       end;
     end
   ]
