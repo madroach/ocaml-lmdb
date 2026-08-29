@@ -156,7 +156,9 @@ module Txn = struct
     let txn = Mdb.txn_begin env parent flags in
     match f txn with
     | result ->
+      prerr_endline "commiting txn";
       Mdb.txn_commit txn;
+      prerr_endline "committed txn";
       Some result
       (* In case txn_commit fails with MDB_MAP_FULL or MDB_BAD_TXN, the txn has
        * been aborted by txn_commit. In those cases don't catch the exception. *)
