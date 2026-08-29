@@ -182,7 +182,7 @@ let rules () =
   rule "test lmdb"
     ~stamp:"test"
     ~dep:"tests/test.byte"
-    (fun _env _build -> Cmd(S[ Sh "OCAMLRUNPARAM=V,s=64"; P "tests/test.byte" ]));
+    (fun _env _build -> Cmd(S[ Sh "OCAMLRUNPARAM=V,s=64"; P "tests/test.byte"; A "-v" ]));
 
   let install_base =
     [ "META"

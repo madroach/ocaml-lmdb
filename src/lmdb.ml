@@ -740,7 +740,9 @@ module Map = struct
     in
     let dbi, flags =
       Txn.trivial perm ?txn env @@ fun txn ->
+      prerr_endline ("\nopening dbi " ^ match name with None -> "unnamed" | Some name -> name);
       let dbi = Mdb.dbi_open txn name flags in
+      prerr_endline "dbi opened";
       let flags' = Mdb.dbi_flags txn dbi in
       if not Conv.Flags.(eq (unset create flags) flags')
       then begin
@@ -751,8 +753,10 @@ module Map = struct
           (Conv.Flags.to_int flags)
         |> invalid_arg
       end;
-      dbi, flags
+      prerr_endline "flags checked";
+      dbi, flags'
     in
+    prerr_endline "returning map record";
     { env; dbi; flags; key; value }
 
   let create dup ~key ~value ?txn ?name env =
