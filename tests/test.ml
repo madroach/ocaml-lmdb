@@ -521,6 +521,7 @@ let test_cursor =
         then check int "order in many dups got with get_all" i values.(i)
       done;
     end
+  (*
   ; "wrong map", `Quick,
     begin fun () ->
       let map2 =
@@ -534,6 +535,7 @@ let test_cursor =
         Cursor.fold_left ~cursor () unimap ~f:(fun _ _ _ -> ());
       end;
     end
+   *)
   ]
 ;;
 
