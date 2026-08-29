@@ -461,6 +461,8 @@ CAMLprim value mdbs_txn_begin (value env, value parent, value flags)
 	Unsigned_int_val(flags),
 	&txn));
 
+  fprintf(stderr, "Began txn %p\n", txn);
+
   return hide(txn);
 }
 
@@ -528,7 +530,9 @@ CAMLprim value mdbs_env_rollback(value env, value idv)
 
 CAMLprim value mdbs_txn_commit(value txn)
 {
+  fprintf(stderr, "committing txn %p\n", unhide(txn));
   mdbs_err_rel(mdb_txn_commit(unhide(txn)));
+  fprintf(stderr, "commited txn %p\n", unhide(txn));
   return Val_unit;
 }
 
