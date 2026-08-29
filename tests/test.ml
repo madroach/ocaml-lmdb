@@ -523,14 +523,12 @@ let test_cursor =
     end
   ; "wrong map", `Quick,
     begin fun () ->
-  (*
       let map2 =
         Map.(create Nodup
                ~key:Conv.int32_be_as_int
                ~value:Conv.int32_be_as_int
                ~name:"wrongmap") env
       in
-   *)
       check_raises "wrong cursor" (Invalid_argument "Lmdb.Cursor.fold: Got cursor for wrong map") begin fun () ->
         Cursor.go Ro unimap_filled @@ fun cursor ->
         Cursor.fold_left ~cursor () unimap ~f:(fun _ _ _ -> ());
