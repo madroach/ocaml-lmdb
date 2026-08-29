@@ -613,14 +613,14 @@ typedef MDB_ID	txnid_t;
 	 *	Set this to 1 for copious tracing. Set to 2 to add dumps of all IDLs
 	 *	read from and written to the database (used for free space management).
 	 */
-#define MDB_DEBUG 0
+#define MDB_DEBUG 1
 #endif
 
 #define MDB_DBG_INFO	1
 #define MDB_DBG_TRACE	2
 
 #if MDB_DEBUG
-static int mdb_debug = MDB_DBG_TRACE;
+static int mdb_debug = MDB_DBG_TRACE | MDB_DBG_INFO;
 static txnid_t mdb_debug_start;
 
 	/**	Print a debug message with printf formatting.
