@@ -811,6 +811,7 @@ let test_txn =
   ]
 
 let () =
+  Gc.set { (Gc.get ()) with Gc.minor_heap_size = 0 };
   run "Lmdb"
     [ "capabilities", [ "capabilities", `Quick, capabilities ]
     ; test_types
