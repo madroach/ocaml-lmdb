@@ -815,10 +815,10 @@ let () =
     [ "capabilities", [ "capabilities", `Quick, capabilities ]
     ; test_types
     ; test_map
-    ; test_cursor
     ; test_int
     ; test_regress
     ; test_txn
     ; test_stress
     ; Pr.test env
+    ; test_cursor
     ]
