@@ -201,6 +201,10 @@ CAMLprim value mdbs_env_open(value env, value path, value flags, value mode)
   mdbs_err_rel(mdb_env_open(
 	unhide(env),
 	cpath,
+#if defined(__APPLE__) && defined(__aarch64__)
+	/* Work around suspected bug in Darwin unified buffer cache. */
+	MDB_WRITEMAP |
+#endif
 	Unsigned_int_val(flags),
 	Int_val(mode)));
 
