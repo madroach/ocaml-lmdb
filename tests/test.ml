@@ -10,7 +10,7 @@ let seq_of_dispenser d =
 
 let () =
   let (s,major,minor,patch) = Lmdb.version in
-  Printf.printf "Version: %s\nOr: (%i,%i,%i)\nOCaml Version: %s\n%!"
+  Printf.printf "Version: %s   (%i.%i.%i)\nOCaml Version: %s\n%!"
     s major minor patch Sys.ocaml_version
 
 let filename =
@@ -171,7 +171,8 @@ let test_env =
     end
   ; "Resized", `Quick, begin fun () ->
       let read_map map =
-        Map.to_dispenser map |> seq_of_dispenser |> Seq.length
+        Map.to_dispenser map |> seq_of_dispenser
+        |> Seq.fold_left (fun n _ -> n+1) 0
         |> Printf.eprintf "read %u entries\n"
       in
       check_raises "expecting Resized" Resized
