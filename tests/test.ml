@@ -41,8 +41,8 @@ let env =
 let () =
   at_exit @@ fun () ->
   Env.close env;
-  Sys.remove filename;
-  Sys.remove (filename ^ "-lock")
+  (try Sys.remove filename with _ -> ());
+  (try Sys.remove (filename ^ "-lock") with _ -> ())
 
 let[@warning "-26-27"] capabilities () =
   let map =
