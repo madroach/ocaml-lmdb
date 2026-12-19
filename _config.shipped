@@ -1,0 +1,3 @@
+system_lmdb: false
+cflags: -Isrc
+libs: 
