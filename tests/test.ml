@@ -166,7 +166,7 @@ let test_env =
       in
       fill ();
       let { Mdb.map_size; _ } = Env.info env in
-      Env.set_map_size env (map_size + 1 lsl 14);
+      Env.set_map_size env (map_size * 2);
       fill ();
     end
   ; "Resized", `Quick, begin fun () ->
@@ -175,11 +175,14 @@ let test_env =
         |> Seq.fold_left (fun n _ -> n+1) 0
         |> Printf.eprintf "read %u entries\n"
       in
+      let finally () =
+        Env.set_map_size env_ro 0;
+        read_map map_ro;
+        Map.drop ~delete:true map_full;
+      in
+      Fun.protect ~finally @@ fun () ->
       check_raises "expecting Resized" Resized
         (fun () -> read_map map_ro);
-      Env.set_map_size env_ro 0;
-      read_map map_ro;
-      Map.drop ~delete:true map_full;
     end
   ]
 
