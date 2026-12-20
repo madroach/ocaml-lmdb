@@ -213,7 +213,7 @@ static inline void *unhide(value v)
 CAMLprim value mdbs_env_create(value unit)
 {
   MDB_env *env;
-  mdbs_err_rel(mdb_env_create(&env));
+  mdbs_err(mdb_env_create(&env));
   mdb_env_set_assert(env, mdbs_assert_func);
 
   return hide(env);
@@ -253,13 +253,13 @@ CAMLprim value mdbs_env_close(value env)
 
 #define set(name, type) \
 CAMLprim value mdbs_ ## name (value ctx, value x) { \
-  mdbs_err_rel(mdb_ ## name (unhide(ctx), (type)Long_val(x))); \
+  mdbs_err(mdb_ ## name (unhide(ctx), (type)Long_val(x))); \
   return Val_unit; }
 
 #define get(name, type) \
 CAMLprim value mdbs_ ## name (value ctx) { \
   type x; \
-  mdbs_err_rel(mdb_ ## name (unhide(ctx), &x)); \
+  mdbs_err(mdb_ ## name (unhide(ctx), &x)); \
   return Val_int(x); }
 
 set(env_set_mapsize, uintnat)
@@ -280,7 +280,7 @@ CAMLprim value mdbs_env_get_maxkeysize(value env)
 
 CAMLprim value mdbs_env_set_flags(value env, value flags, value onoff)
 {
-  mdbs_err_rel(mdb_env_set_flags(
+  mdbs_err(mdb_env_set_flags(
 	unhide(env),
 	Unsigned_long_val(flags),
 	Unsigned_long_val(onoff)));
@@ -290,7 +290,7 @@ CAMLprim value mdbs_env_set_flags(value env, value flags, value onoff)
 
 CAMLprim value mdbs_dbi_flags(value txn, value dbi) {
   unsigned flags;
-  mdbs_err_rel(mdb_dbi_flags(
+  mdbs_err(mdb_dbi_flags(
 	unhide(txn),
 	Unsigned_int_val(dbi),
 	&flags));
@@ -341,7 +341,7 @@ CAMLprim value mdbs_env_stat(value env)
 {
   MDB_stat cstat;
 
-  mdbs_err_rel(mdb_env_stat(
+  mdbs_err(mdb_env_stat(
 	unhide(env),
 	&cstat));
 
@@ -352,7 +352,7 @@ CAMLprim value mdbs_stat(value txn, value dbi)
 {
   MDB_stat cstat;
 
-  mdbs_err_rel(mdb_stat(
+  mdbs_err(mdb_stat(
 	unhide(txn),
 	Unsigned_int_val(dbi),
 	&cstat));
@@ -365,7 +365,7 @@ CAMLprim value mdbs_env_info(value env)
   MDB_envinfo cinfo;
   value info;
 
-  mdbs_err_rel(mdb_env_info(
+  mdbs_err(mdb_env_info(
 	unhide(env),
 	&cinfo));
 
@@ -416,7 +416,7 @@ CAMLprim value mdbs_env_get_path(value env)
 {
   const char *path;
 
-  mdbs_err_rel(mdb_env_get_path(unhide(env), &path));
+  mdbs_err(mdb_env_get_path(unhide(env), &path));
 
   return caml_copy_string(path);
 }
@@ -425,7 +425,7 @@ CAMLprim value mdbs_env_get_fd(value env)
 {
   mdb_filehandle_t fd;
 
-  mdbs_err_rel(mdb_env_get_fd(
+  mdbs_err(mdb_env_get_fd(
 	unhide(env),
 	&fd));
 
@@ -496,7 +496,7 @@ CAMLprim value mdbs_cursor_open (value txn, value dbi)
 {
   MDB_cursor *cursor;
 
-  mdbs_err_rel(mdb_cursor_open(
+  mdbs_err(mdb_cursor_open(
 	unhide(txn),
 	Unsigned_int_val(dbi),
 	&cursor));
@@ -530,7 +530,6 @@ CAMLprim value mdbs_txn_prepare(value txn)
 CAMLprim value mdbs_txn_id(value txn)
 {
   mdb_size_t id;
-  value ret;
   id = mdb_txn_id(unhide(txn));
   fprintf(stderr, "Got id %lu\n", id);
 # if SIZE_MAX > UINT32_MAX
