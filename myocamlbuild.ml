@@ -132,10 +132,10 @@ let rules () =
 
   rule "copy sources from liblmdb"
     ~prod:"src/%(file:<*.[hc]>)"
-    ~dep:"liblmdb/libraries/liblmdb/%(file)"
+    ~dep:"liblmdb/%(file)"
     begin fun env _build ->
       ln_f
-        (env "liblmdb/libraries/liblmdb/%(file)")
+        (env "liblmdb/%(file)")
         (env "src/%(file)")
     end;
 
@@ -182,7 +182,7 @@ let rules () =
   rule "loadable module : c -> lm"
     ~doc:"produce loadable module from c source"
     ~prod:"%.lm"
-    ~deps:[ "%.c"; "liblmdb/libraries/liblmdb/lmdb.h" ]
+    ~deps:[ "%.c"; "liblmdb/lmdb.h" ]
     begin fun env _build ->
       let c = env "%.c" in
       let lm = env "%.lm" in
