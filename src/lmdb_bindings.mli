@@ -73,6 +73,8 @@ module EnvFlags :
     val no_lock : t
     val no_read_ahead : t
     val no_mem_init : t
+    val prev_snapshot : t
+    val encrypt : t
   end
 module CopyFlags :
   sig
@@ -256,7 +258,7 @@ module Ops :
     val next_nodup : t
     val prev : t
     val prev_dup : t
-    (* let prev_multiple  = prev_multiple - only since lmdb 0.9.19 *)
+    val prev_multiple : t
     val prev_nodup : t
     val set : t
     val set_key : t

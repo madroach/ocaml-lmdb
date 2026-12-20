@@ -39,6 +39,8 @@ let
      ; nodupdata
      ; nolock
      ; nomeminit
+     ; prevsnapshot
+     ; encrypt
      ; nometasync
      ; nooverwrite
      ; nordahead
@@ -47,7 +49,7 @@ let
      ; notls
      ; prev
      ; prev_dup
-  (* ; prev_multiple - only since lmdb 0.9.19 *)
+     ; prev_multiple
      ; prev_nodup
      ; rdonly
      ; reserve
@@ -137,6 +139,8 @@ module EnvFlags = struct
   let no_lock         = nolock
   let no_read_ahead   = nordahead
   let no_mem_init     = nomeminit
+  let prev_snapshot   = prevsnapshot
+  let encrypt         = encrypt
 end
 module CopyFlags = struct
   include Flags
@@ -294,7 +298,7 @@ module Ops = struct
   let set             = set
   let set_key         = set_key
   let set_range       = set_range
-  (* let prev_multiple  = prev_multiple - only since lmdb 0.9.19 *)
+  let prev_multiple   = prev_multiple
 end
 external cursor_txn : cursor -> txn
   = "mdbs_cursor_txn"

@@ -67,6 +67,16 @@ int constants[] = {
   MDB_NODUPDATA,
   MDB_NOLOCK,
   MDB_NOMEMINIT,
+#ifdef MDB_PREVSNAPSHOT
+  MDB_PREVSNAPSHOT,
+#else
+  0,
+#endif
+#ifdef MDB_ENCRYPT
+  MDB_ENCRYPT,
+#else
+  0,
+#endif
   MDB_NOMETASYNC,
   MDB_NOOVERWRITE,
   MDB_NORDAHEAD,
@@ -75,7 +85,11 @@ int constants[] = {
   MDB_NOTLS,
   MDB_PREV,
   MDB_PREV_DUP,
-  /* MDB_PREV_MULTIPLE - only since 0.9.19 */
+#ifdef MDB_PREV_MULTIPLE
+  MDB_PREV_MULTIPLE,
+#else
+  0,
+#endif
   MDB_PREV_NODUP,
   MDB_RDONLY,
   MDB_RESERVE,
