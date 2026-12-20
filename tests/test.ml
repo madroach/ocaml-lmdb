@@ -32,11 +32,24 @@ let require_version major minor patch =
     then ()
     else skip ()
 
+let argv, mod_crypto =
+  let argv = Array.to_seq Sys.argv in
+  let crypto_module = Seq.find (String.ends_with ~suffix:".lm") argv
+  and argv =
+    argv |> Seq.filter (Fun.compose not (String.ends_with ~suffix:".lm"))
+    |> Array.of_seq
+  in
+  ( argv
+  , crypto_module |> Option.map @@ fun crypto_module ->
+    ( Mdb.mod_load crypto_module "MDB_crypto"
+    , "ganz geheimer Schlüssel" ))
+
 let env =
   Env.create Rw
     ~flags:Env.Flags.(no_subdir + no_sync + no_mem_init)
     ~map_size:(1 lsl 20)
     ~max_maps:10
+    ?mod_crypto
     filename
 let () =
   at_exit @@ fun () ->
@@ -146,6 +159,7 @@ let test_env =
     Env.create Ro
       ~flags:Env.Flags.(no_subdir)
       ~max_maps:1
+      ?mod_crypto
       filename
   in
   let map_ro =
@@ -712,6 +726,7 @@ let test_txn =
       let env2 =
         Env.create Ro
           ~flags:Env.Flags.(no_subdir + no_sync + no_lock + no_mem_init)
+          ?mod_crypto
           filename
       in
       check_raises "wrong txn"
@@ -722,7 +737,7 @@ let test_txn =
         end;
       Env.close env2;
     end
-  ; "MAP_FULL triggered by txn_commit", `Quick, begin fun () ->
+  ; "MAP_FULL triggered by txn_commit", `Slow, begin fun () ->
         (* mdb_txn_commit may return MDB_MAP_FULL.
          * In that case we did call mdb_txn_abort, which resulted in the
          * transaction being freed twice. *)
@@ -863,7 +878,7 @@ let test_txn =
   ]
 
 let () =
-  run "Lmdb"
+  run ~argv "Lmdb"
     [ "capabilities", [ "capabilities", `Quick, capabilities ]
     ; test_types
     ; test_env

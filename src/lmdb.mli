@@ -67,10 +67,13 @@ module Env : sig
       @param max_readers Maximum number of threads/reader slots.
       @param max_maps Maximum number of named maps.
       @param mode The UNIX permissions to set on created files and semaphores. Default is [0o644].
+      @param mod_crypto Pair of loaded crypto module and passphrase / key.
   *)
   val create :
     _ perm -> ?max_readers:int -> ?map_size:int -> ?max_maps:int ->
-    ?flags:Flags.t -> ?mode:int -> string -> t
+    ?flags:Flags.t -> ?mode:int ->
+    ?mod_crypto:(Mdb.crypto_handle * string) ->
+    string -> t
 
   val sync : ?force:bool -> t -> unit
 

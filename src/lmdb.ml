@@ -87,6 +87,7 @@ module Env = struct
   let create (type p) (perm : p perm)
       ?max_readers ?map_size ?max_maps
       ?(flags=Flags.none) ?(mode=0o644)
+      ?mod_crypto
       path =
     let flags =
       match perm with
@@ -102,7 +103,7 @@ module Env = struct
       opt_iter (Mdb.env_set_mapsize env) map_size ;
       opt_iter (Mdb.env_set_maxdbs env) max_maps ;
       opt_iter (Mdb.env_set_maxreaders env) max_readers ;
-      (* Mdb.env_set_assert env (fun env s -> raise (Assert (env,s))) ; *)
+      opt_iter (fun (h,p) -> Mdb.mod_setup env h p) mod_crypto ;
       Mdb.env_open env path flags mode ;
       env
     with Error _ as exn -> Mdb.env_close env; raise exn

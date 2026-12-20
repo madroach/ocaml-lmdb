@@ -135,6 +135,15 @@ type envinfo =
   }
 external env_info : env -> envinfo = "mdbs_env_info"
 
+(** {3 Encryption} *)
+type crypto_handle
+external mod_load : string -> string -> crypto_handle
+  = "mdbs_modload"
+external mod_unload : crypto_handle -> unit
+  = "mdbs_modunload"
+external mod_setup : env -> crypto_handle -> string -> unit
+  = "mdbs_modsetup"
+
 
 (** {2 Transaction} *)
 

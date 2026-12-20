@@ -185,6 +185,15 @@ external env_stat : env -> stat
 external env_info : env -> envinfo
   = "mdbs_env_info"
 
+(* encryption *)
+type crypto_handle
+external mod_load : string -> string -> crypto_handle
+  = "mdbs_modload"
+external mod_unload : crypto_handle -> unit
+  = "mdbs_modunload"
+external mod_setup : env -> crypto_handle -> string -> unit
+  = "mdbs_modsetup"
+
 (* txn *)
 type txn
 external txn_env : txn -> env

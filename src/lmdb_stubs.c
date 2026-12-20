@@ -762,6 +762,43 @@ CAMLprim value mdbs_cursor_put(value cursor, value key, value valopt, value flag
     return ba_of_mvp(&cval);
 }
 
+CAMLprim value mdbs_modload(value file, value sym)
+{
+  value pair;
+  MDB_crypto_funcs *mcf_ptr;
+  char *errmsg;
+  void *handle;
+
+  handle = mdb_modload(
+      String_val(file),
+      String_val(sym),
+      &mcf_ptr,
+      &errmsg);
+
+  if (handle == NULL)
+    caml_failwith(errmsg);
+
+  pair = caml_alloc_small(2,0);
+  Field(pair, 0) = hide(handle);
+  Field(pair, 1) = hide(mcf_ptr);
+
+  return pair;
+}
+
+CAMLprim value mdbs_modunload(value pair)
+{
+  mdb_modunload(unhide(Field(pair, 0)));
+
+  return Val_unit;
+}
+
+CAMLprim value mdbs_modsetup(value env, value pair, value passphrase)
+{
+  mdb_modsetup(unhide(env), unhide(Field(pair,1)), String_val(passphrase));
+
+  return Val_unit;
+}
+
 /* noalloc */
 CAMLprim value mdbs_cmp(value txn, value dbi, value key, value val)
 {

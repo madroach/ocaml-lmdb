@@ -179,6 +179,22 @@ let rules () =
   dep ["ocaml"; "link"; "use_lmdb"] ["src/liblmdb_stubs.a"];
   dep ["ocaml"; "link"; "shared"] ["src/liblmdb_stubs.a"];
 
+  rule "loadable module : c -> lm"
+    ~doc:"produce loadable module from c source"
+    ~prod:"%.lm"
+    ~deps:[ "%.c"; "liblmdb/libraries/liblmdb/lmdb.h" ]
+    begin fun env _build ->
+      let c = env "%.c" in
+      let lm = env "%.lm" in
+      let c_comp =
+        Command.run_spec_and_read
+          (S [!Options.ocamlc; A "-config-var"; A "c_compiler"])
+
+        |> Command.search_in_path
+      in
+      Cmd(S[A c_comp; A"-shared"; A"-o"; P lm; Px c; A"-lsodium"])
+    end;
+
   rule "test lmdb"
     ~stamp:"test"
     ~dep:"tests/test.byte"
