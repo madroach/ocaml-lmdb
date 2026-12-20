@@ -889,4 +889,5 @@ let () =
     ; test_txn
     ; test_stress
     ; Pr.test env
-    ]
+    ];
+  Option.(map fst mod_crypto |> iter Mdb.mod_unload)

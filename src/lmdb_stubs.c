@@ -785,6 +785,7 @@ CAMLprim value mdbs_modload(value file, value sym)
   return pair;
 }
 
+/* noalloc */
 CAMLprim value mdbs_modunload(value pair)
 {
   mdb_modunload(unhide(Field(pair, 0)));
@@ -792,6 +793,7 @@ CAMLprim value mdbs_modunload(value pair)
   return Val_unit;
 }
 
+/* noalloc */
 CAMLprim value mdbs_modsetup(value env, value pair, value passphrase)
 {
   mdb_modsetup(unhide(env), unhide(Field(pair,1)), String_val(passphrase));

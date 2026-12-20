@@ -140,9 +140,9 @@ type crypto_handle
 external mod_load : string -> string -> crypto_handle
   = "mdbs_modload"
 external mod_unload : crypto_handle -> unit
-  = "mdbs_modunload"
+  = "mdbs_modunload" [@@noalloc]
 external mod_setup : env -> crypto_handle -> string -> unit
-  = "mdbs_modsetup"
+  = "mdbs_modsetup" [@@noalloc]
 
 
 (** {2 Transaction} *)
