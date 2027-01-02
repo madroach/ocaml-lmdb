@@ -1,6 +1,6 @@
 open Lmdb
 
-let test_file = "/tmp/lmdb_test.db"
+let test_file = "/tmp/lmdb_bench.db"
 
 let benchmark env repeat =
   let errors = ref 0 in
@@ -24,7 +24,7 @@ let benchmark env repeat =
 
   let open Benchmark in
   let samples =
-    let n = 500 in
+    let n = 100 in
     throughputN ~repeat 1
       [ bench "string"   Conv.string   Conv.string string_of_int string_of_int n
       ; bench "int32_be" Conv.int32_be Conv.string Int32.of_int string_of_int n
@@ -37,17 +37,30 @@ let benchmark env repeat =
   !errors
 
 let () =
+  let argv, mod_crypto =
+    let argv = Array.to_seq Sys.argv in
+    let crypto_module = Seq.find (String.ends_with ~suffix:".lm") argv
+    and argv =
+      argv |> Seq.filter (Fun.compose not (String.ends_with ~suffix:".lm"))
+      |> Array.of_seq
+    in
+    ( argv
+    , crypto_module |> Option.map @@ fun crypto_module ->
+      ( Mdb.mod_load crypto_module "MDB_crypto"
+      , "ganz geheimer Schlüssel" ))
+  in
+  let n =
+    if Array.length argv = 2
+    then int_of_string @@ argv.(1)
+    else 1
+  in
   let env =
     Env.create Rw
-      ~flags:Env.Flags.(no_subdir + no_sync + write_map + no_lock + no_mem_init)
+      ?mod_crypto
+      ~flags:Env.Flags.(no_subdir + write_map + no_sync + no_lock + no_mem_init)
       ~map_size:104857600
       ~max_maps:10
       test_file
-  in
-  let n =
-    if Array.length Sys.argv = 2
-    then int_of_string @@ Sys.argv.(1)
-    else 1
   in
   assert (benchmark env n = 0);
   Sys.remove test_file

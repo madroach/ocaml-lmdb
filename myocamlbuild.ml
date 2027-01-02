@@ -189,7 +189,6 @@ let rules () =
       let c_comp =
         Command.run_spec_and_read
           (S [!Options.ocamlc; A "-config-var"; A "c_compiler"])
-
         |> Command.search_in_path
       in
       Cmd(S[A c_comp; A"-shared"; A"-o"; P lm; Px c; A"-lsodium"])
