@@ -190,9 +190,9 @@ type crypto_handle
 external mod_load : string -> string -> crypto_handle
   = "mdbs_modload"
 external mod_unload : crypto_handle -> unit
-  = "mdbs_modunload" [@@noalloc]
+  = "mdbs_modunload"
 external mod_setup : env -> crypto_handle -> string -> unit
-  = "mdbs_modsetup" [@@noalloc]
+  = "mdbs_modsetup"
 
 (* txn *)
 type txn

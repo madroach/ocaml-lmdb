@@ -761,6 +761,21 @@ CAMLprim value mdbs_cursor_put(value cursor, value key, value valopt, value flag
     return ba_of_mvp(&cval);
 }
 
+#if MDB_VERSION_MAJOR < 1
+CAMLprim value mdbs_modload(value file, value sym)
+{
+  caml_invalid_argument("mdb_modload not implemented");
+}
+CAMLprim value mdbs_modunload(value pair)
+{
+  caml_invalid_argument("mdb_modunload not implemented");
+}
+CAMLprim value mdbs_modsetup(value env, value pair, value passphrase)
+{
+  caml_invalid_argument("mdb_modsetup not implemented");
+}
+
+#else
 CAMLprim value mdbs_modload(value file, value sym)
 {
   value pair;
@@ -784,7 +799,6 @@ CAMLprim value mdbs_modload(value file, value sym)
   return pair;
 }
 
-/* noalloc */
 CAMLprim value mdbs_modunload(value pair)
 {
   mdb_modunload(unhide(Field(pair, 0)));
@@ -792,13 +806,13 @@ CAMLprim value mdbs_modunload(value pair)
   return Val_unit;
 }
 
-/* noalloc */
 CAMLprim value mdbs_modsetup(value env, value pair, value passphrase)
 {
   mdb_modsetup(unhide(env), unhide(Field(pair,1)), String_val(passphrase));
 
   return Val_unit;
 }
+#endif
 
 /* noalloc */
 CAMLprim value mdbs_cmp(value txn, value dbi, value key, value val)
