@@ -32,12 +32,17 @@ let require_version major minor patch =
     then ()
     else skip ()
 
+(* Hacky way to get and remove .lm loadable module from commandline *)
 let argv, mod_crypto =
-  let argv = Array.to_seq Sys.argv in
-  let crypto_module = Seq.find (String.ends_with ~suffix:".lm") argv
+  let has_ext ext s =
+    match String.rindex_opt s '.' with
+    | None -> false
+    | Some dot -> String.sub s dot (String.length s - dot) |> String.equal ext
+  in
+  let argv = Array.to_list Sys.argv in
+  let crypto_module = List.find_opt (has_ext ".lm") argv
   and argv =
-    argv |> Seq.filter (Fun.compose not (String.ends_with ~suffix:".lm"))
-    |> Array.of_seq
+    argv |> List.filter (fun s -> not (has_ext ".lm" s)) |> Array.of_list
   in
   ( argv
   , crypto_module |> Option.map @@ fun crypto_module ->

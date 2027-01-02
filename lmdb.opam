@@ -25,6 +25,7 @@ depends: [
   "ocaml" {>= "4.07"}
   "ocamlbuild" {>= "0.16.1"}
   "ocamlfind"
+  "ocaml" {>= "4.13"} {with-test}
   "alcotest" {with-test}
   "conf-pkg-config" {build}
 ]
